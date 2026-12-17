@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Temperature Converter</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            text-align: center;
+            padding: 30px 15px;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 400px;
+            margin: 50px auto;
+        }
+        h1 {
+            color: #5b50a5;
+        }
+        input, select, button {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+        }
+        button {
+            background: #6655cc;
+            color: white;
+            border: none;
+        }
+        #result {
+            font-size: 20px;
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Temperature Converter</h1>
+
+    <input type="number" id="temp"
+    placeholder="Enter Temperature">
+
+    <select id="from">
+        <option value="C">Celsius</option>
+        <option value="F">Fahrenheit</option>
+        <option value="K">Kelvin</option>
+    </select>
+
+    <select id="to">
+        <option value="F">Fahrenheit</option>
+        <option value="C">Celsius</option>
+        <option value="K">Kelvin</option>
+    </select>
+
+    <button onclick="convert()">Convert</button>
+
+    <p id="result">Result will appear here</p>
+</div>
+
+<script>
+function convert() {
+    let temp = parseFloat(document.getElementById("temp").value);
+    let from = document.getElementById("from").value;
+    let to = document.getElementById("to").value;
+
+    if (isNaN(temp)) {
+        document.getElementById("result").innerHTML =
+        "Please enter temperature";
+        return;
+    }
+
+    let celsius;
+
+    if (from === "C") celsius = temp;
+    else if (from === "F") celsius = (temp - 32) * 5/9;
+    else celsius = temp - 273.15;
+
+    let result;
+
+    if (to === "C") result = celsius;
+    else if (to === "F") result = (celsius * 9/5) + 32;
+    else result = celsius + 273.15;
+
+    document.getElementById("result").innerHTML =
+    "Result: " + result.toFixed(2) + " " + to;
+}
+</script>
+
+</body>
+</html>
+
